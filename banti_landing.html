@@ -85,60 +85,81 @@
     .disclaimer { font-size: 0.775rem; color: #999; }
 
     /* mock card */
-    .hero-right { display: flex; justify-content: center; align-items: center; }
-    .mock-card {
-      background: #fff; border-radius: 16px; overflow: hidden;
-      box-shadow: 0 8px 40px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
-      width: 100%; max-width: 380px;
+    .hero-right { display: flex; justify-content: center; align-items: flex-start; padding-top: 8px; }
+
+    /* AGENT OPERATIONS PANEL */
+    .ops-panel {
+      width: 100%; max-width: 420px;
+      background: #09090e; border-radius: 20px; overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.28), 0 0 0 1px rgba(255,255,255,0.07);
     }
-    .mock-bar {
-      background: #f0f0f0; padding: 10px 14px;
-      display: flex; align-items: center; gap: 6px;
+    .ops-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 18px; border-bottom: 1px solid rgba(255,255,255,0.05);
     }
-    .mock-dot { width: 10px; height: 10px; border-radius: 50%; }
-    .mock-dot.r { background: #ff5f57; }
-    .mock-dot.y { background: #febc2e; }
-    .mock-dot.g { background: #28c840; }
-    .mock-title { font-size: 0.75rem; color: #888; margin-left: 6px; font-weight: 500; }
-    .mock-hero-img {
-      width: 100%; height: 160px;
-      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-      display: flex; align-items: flex-end; padding: 16px;
-      position: relative; overflow: hidden;
+    .ops-title { font-size: 0.7rem; color: #444; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; }
+    .ops-live { display: flex; align-items: center; gap: 5px; font-size: 0.68rem; color: #165DFC; font-weight: 700; }
+    .ops-live-dot { width: 6px; height: 6px; border-radius: 50%; background: #165DFC; animation: opspulse 1.8s ease-in-out infinite; }
+    @keyframes opspulse { 0%,100%{opacity:1} 50%{opacity:0.25} }
+    .ops-agents { border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .ops-agent-row { display: flex; align-items: center; gap: 11px; padding: 10px 18px; }
+    .ops-agent-icon { width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+    .ops-agent-info { flex: 1; min-width: 0; }
+    .ops-agent-name { font-size: 0.75rem; font-weight: 600; color: #d1d5db; margin-bottom: 2px; }
+    .ops-agent-task { font-size: 0.65rem; color: #4b5563; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; transition: opacity 0.2s; }
+    .ops-agent-status { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.04em; padding: 2px 8px; border-radius: 100px; flex-shrink: 0; }
+    .status-active { background: rgba(22,93,252,0.12); color: #165DFC; }
+    .status-busy   { background: rgba(251,146,60,0.12);  color: #fb923c; }
+    .ops-log { border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .ops-log-header { padding: 8px 18px 4px; font-size: 0.62rem; font-weight: 700; color: #333; letter-spacing: 0.07em; text-transform: uppercase; }
+    .ops-log-item { display: flex; align-items: flex-start; gap: 8px; padding: 5px 18px; border-top: 1px solid rgba(255,255,255,0.03); animation: logslide 0.35s cubic-bezier(0.22,1,0.36,1) both; }
+    @keyframes logslide { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:none} }
+    .ops-log-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+    .ops-log-text { font-size: 0.66rem; color: #6b7280; line-height: 1.45; }
+    .ops-log-text strong { color: #9ca3af; font-weight: 600; }
+    .ops-stats { display: grid; grid-template-columns: repeat(3,1fr); }
+    .ops-stat { padding: 12px 0; text-align: center; border-right: 1px solid rgba(255,255,255,0.05); }
+    .ops-stat:last-child { border-right: none; }
+    .ops-stat-val { font-size: 1rem; font-weight: 800; letter-spacing: -0.03em; color: #fff; margin-bottom: 2px; }
+    .ops-stat-lbl { font-size: 0.58rem; color: #374151; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .afore-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; border: 1px solid #e0e0e0;
+      border-radius: 100px; padding: 6px 14px 6px 10px;
+      font-size: 0.8rem; color: #555; margin-bottom: 24px;
     }
-    .mock-hero-img::after {
-      content: ''; position: absolute; inset: 0;
-      background: radial-gradient(circle at 70% 40%, rgba(255,100,0,0.3), transparent 60%);
+    .afore-badge img { height: 18px; width: auto; }
+    .afore-badge strong { color: #111; font-weight: 600; }
+
+    /* LEARN MORE PAGE */
+    .learn-page { max-width: 1000px; margin: 0 auto; padding: 72px 40px 100px; }
+    .learn-headline {
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 800;
+      letter-spacing: -0.04em; line-height: 1.1; color: #111; margin-bottom: 16px;
     }
-    .mock-badge {
-      position: relative; z-index: 1;
-      color: #fff; font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em;
+    .learn-sub {
+      font-size: 1.05rem; color: #555; line-height: 1.7;
+      max-width: 640px; margin-bottom: 64px; font-weight: 400;
     }
-    .mock-price-tag {
-      position: absolute; top: 14px; right: 14px; z-index: 1;
-      background: #ff4500; color: #fff; border-radius: 6px;
-      padding: 4px 10px; font-size: 0.75rem; font-weight: 700;
+    .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 72px; }
+    .how-card {
+      background: #fff; border: 1px solid #e8e8e8; border-radius: 16px; padding: 28px;
+      transition: transform 0.2s, box-shadow 0.2s;
     }
-    .mock-body { padding: 14px 16px; }
-    .mock-product-row {
-      display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
+    .how-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+    .how-number { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #bbb; margin-bottom: 14px; }
+    .how-card h3 { font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; color: #111; margin-bottom: 10px; }
+    .how-card p { font-size: 0.875rem; color: #666; line-height: 1.65; }
+    .checkout-block { background: #111; border-radius: 20px; padding: 56px 48px; text-align: center; }
+    .checkout-block h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em; color: #fff; margin-bottom: 12px; }
+    .checkout-block p { color: #888; font-size: 0.975rem; margin-bottom: 32px; line-height: 1.6; }
+    .checkout-btn {
+      display: inline-block; padding: 14px 32px; background: #fff; color: #111;
+      border-radius: 8px; font-size: 0.95rem; font-weight: 700;
+      text-decoration: none; transition: background 0.15s, transform 0.15s; letter-spacing: -0.01em;
     }
-    .mock-product-name { font-size: 0.85rem; font-weight: 600; color: #111; }
-    .mock-prices { display: flex; align-items: center; gap: 8px; }
-    .mock-price-original { font-size: 0.8rem; color: #aaa; text-decoration: line-through; }
-    .mock-price-deal { font-size: 0.9rem; font-weight: 700; color: #ff4500; }
-    .mock-cart-btn {
-      width: 100%; padding: 10px; background: #111; color: #fff;
-      border: none; border-radius: 7px; font-size: 0.82rem; font-weight: 600;
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
-      gap: 6px; margin-bottom: 14px;
-    }
-    .mock-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .mock-thumb { aspect-ratio: 1; border-radius: 7px; }
-    .mock-thumb:nth-child(1) { background: linear-gradient(135deg, #ff8c00, #ffd700); }
-    .mock-thumb:nth-child(2) { background: linear-gradient(135deg, #2980b9, #6dd5fa); }
-    .mock-thumb:nth-child(3) { background: linear-gradient(135deg, #6c3483, #a569bd); }
-    .mock-thumb:nth-child(4) { background: linear-gradient(135deg, #1e8449, #58d68d); }
+    .checkout-btn:hover { background: #f0f0f0; transform: translateY(-2px); }
 
     /* logos */
     .logos-section { padding: 32px 0 70px; max-width: 1100px; margin: 0 auto; }
@@ -157,6 +178,17 @@
       font-weight: 800; font-size: 0.95rem; color: #999;
       white-space: nowrap; letter-spacing: 0.01em;
       text-transform: uppercase; user-select: none; opacity: 0.6;
+    }
+    .logo-img-wrap {
+      display: flex; align-items: center; justify-content: center;
+      height: 32px; flex-shrink: 0;
+      opacity: 0.45; filter: grayscale(1);
+      transition: opacity 0.2s, filter 0.2s;
+    }
+    .logo-img-wrap:hover { opacity: 0.8; filter: grayscale(0); }
+    .logo-img-wrap img {
+      height: 100%; width: auto; max-width: 130px;
+      object-fit: contain; display: block;
     }
     @keyframes scroll {
       0%   { transform: translateX(0); }
@@ -240,6 +272,9 @@
       .story-page { padding: 48px 24px 80px; }
       .team-grid { grid-template-columns: 1fr; gap: 20px; max-width: 360px; }
       .mission-block { padding: 28px 24px; }
+      .learn-page { padding: 48px 24px 80px; }
+      .how-grid { grid-template-columns: 1fr; }
+      .checkout-block { padding: 40px 24px; }
     }
   </style>
 </head>
@@ -253,54 +288,83 @@
     <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 2619.889 958.6082"><defs><style>.cls-1,.cls-5{fill:#030919;}.cls-2{fill:url(#linear-gradient);}.cls-3{fill:url(#linear-gradient-4);}.cls-4{fill:#165DFC;}.cls-5{font-size:915.5786px;font-family:AltoneTrial-Bold, Altone Trial;font-weight:700;}</style><linearGradient id="linear-gradient" x1="1251.6903" y1="843.2198" x2="1366.8858" y2="118.6031" gradientTransform="matrix(1, 0, 0.1763, 1, -1253.3046, 0)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e45c00"/><stop offset="1" stop-color="#f68700"/></linearGradient><linearGradient id="linear-gradient-4" x1="1251.6874" y1="843.2193" x2="1366.8829" y2="118.6026" xlink:href="#linear-gradient"/></defs><g id="Layer_2" data-name="Layer 2"><g id="Layer_1-2" data-name="Layer 1"><path class="cls-1" d="M482.7124,269.9732l.2386,20.819.748,65.0483c.6536,56.9031-45.5774,98.9937-108.7262,98.9937h13.1047c50.9414,0,97.2308,41.2843,97.7586,87.1847l.869,75.8428.1558,13.6483c.4394,38.2225-14.869,71.471-40.89,95.162C419.9453,750.3632,383.2079,764.5,340.79,764.5H1.9358L1.5194,631.51,1.155,515.372.7682,390.567l-.2619-82.62,95.4357,82.62,43.6132,37.7589.2732,87.0461.3605,116.138H302.4447c27.8838,0,47.6528-19.5127,45.422-44.8386l-2.5687-29.15c-1.9983-22.7131-25.1146-42.149-50.1185-42.149H180.8049L177.99,463.7933c-2.28-41.6856,30.8282-73.2263,76.8592-73.2263h35.5694c30.1546,0,51.5336-21.1038,49.12-48.4915l-4.97-56.4177-17.084-15.6846-16.0991-14.78L181.5365,145.1682H342.767C415.6883,145.1682,481.9567,204.2682,482.7124,269.9732Z"/><polygon class="cls-2" points="139.438 390.567 139.438 390.957 138.989 390.567 139.438 390.567"/><polygon class="cls-2" points="139.438 390.567 139.438 390.957 138.989 390.567 139.438 390.567"/><polygon class="cls-2" points="139.438 390.567 139.438 390.957 138.989 390.567 139.438 390.567"/><line class="cls-3" x1="139.4384" y1="390.9574" x2="138.9891" y2="390.567"/><polygon class="cls-4" points="274.618 269.973 139.06 269.973 139.438 390.567 138.989 390.567 0.39 270.579 0.391 269.973 0 145.168 138.67 145.168 274.618 269.973"/><text class="cls-5" transform="translate(507.6849 764.5002)">ANTI</text></g></g></svg>
   </a>
   <div class="nav-center">
+    <a href="#" class="nav-link" onclick="showPage('learn'); return false;">Learn More</a>
     <a href="#" class="nav-link" onclick="showPage('story'); return false;">Our Story</a>
   </div>
-  <a href="https://calendly.com/sachinsrikanth0101/30min" class="nav-btn">Book Demo</a>
+  <a href="https://getbanti.com" target="_blank" class="nav-btn">Powered by AI ↗</a>
 </nav>
 
 <!-- HOME PAGE -->
 <div id="page-home" class="page active">
   <div class="hero">
     <div class="hero-left">
+      <div class="afore-badge">
+        Backed by <img src="https://logo.clearbit.com/aforecapital.com" alt="Afore Capital" onerror="this.style.display='none'"> <strong>Afore Capital</strong>
+      </div>
       <h1>Brand name products<br/>at absurd prices</h1>
       <p class="hero-sub">
-        Banti's AI hunts pricing errors across the web 24/7 so you don't have to.
-        Real brands. Real deals. Limited time.
+        The entire store is run completely by AI agents. No ops team. No manual work. Banti is the future of ecommerce: autonomous agents that handle support, inventory, fulfillment, and payments 24/7 so you don't have to.
       </p>
       <input class="email-input" id="emailInput" type="email" placeholder="Enter your email address" />
-      <button class="start-btn" id="submitBtn" onclick="handleSignup()">Get early access</button>
-      <p class="disclaimer">You agree to receive updates about deals and early access.</p>
+      <button class="start-btn" id="submitBtn" onclick="handleSignup()">Notify me at launch</button>
+      <p class="disclaimer">Be the first to know when we launch.</p>
     </div>
     <div class="hero-right">
-      <div class="mock-card">
-        <div class="mock-bar">
-          <div class="mock-dot r"></div>
-          <div class="mock-dot y"></div>
-          <div class="mock-dot g"></div>
-          <span class="mock-title">banti store</span>
+      <div class="ops-panel">
+        <div class="ops-topbar">
+          <span class="ops-title">Banti Operations Console</span>
+          <span class="ops-live"><span class="ops-live-dot"></span>5 AGENTS RUNNING</span>
         </div>
-        <div class="mock-hero-img">
-          <span class="mock-price-tag">−73% OFF</span>
-          <div class="mock-badge">Gymshark<br/><span style="font-size:0.7rem;font-weight:400;opacity:0.8">Vital Seamless Leggings</span></div>
-        </div>
-        <div class="mock-body">
-          <div class="mock-product-row">
-            <span class="mock-product-name">Vital Seamless 2.0</span>
-            <div class="mock-prices">
-              <span class="mock-price-original">5</span>
-              <span class="mock-price-deal">7</span>
+        <div class="ops-agents">
+          <div class="ops-agent-row">
+            <div class="ops-agent-icon" style="background:rgba(96,165,250,0.12)">🎧</div>
+            <div class="ops-agent-info">
+              <div class="ops-agent-name">Customer Support Agent</div>
+              <div class="ops-agent-task" id="task-support">Resolving order inquiry #8214...</div>
             </div>
+            <span class="ops-agent-status status-active">Active</span>
           </div>
-          <button class="mock-cart-btn">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
-            Grab this deal
-          </button>
-          <div class="mock-thumbs">
-            <div class="mock-thumb"></div>
-            <div class="mock-thumb"></div>
-            <div class="mock-thumb"></div>
-            <div class="mock-thumb"></div>
+          <div class="ops-agent-row">
+            <div class="ops-agent-icon" style="background:rgba(22,93,252,0.12)">🛡️</div>
+            <div class="ops-agent-info">
+              <div class="ops-agent-name">Revenue Protection Agent</div>
+              <div class="ops-agent-task" id="task-revenue">Filing chargeback response...</div>
+            </div>
+            <span class="ops-agent-status status-busy">Busy</span>
           </div>
+          <div class="ops-agent-row">
+            <div class="ops-agent-icon" style="background:rgba(251,146,60,0.12)">📦</div>
+            <div class="ops-agent-info">
+              <div class="ops-agent-name">Fulfillment Agent</div>
+              <div class="ops-agent-task" id="task-fulfill">Rerouting 34 delayed shipments...</div>
+            </div>
+            <span class="ops-agent-status status-active">Active</span>
+          </div>
+          <div class="ops-agent-row">
+            <div class="ops-agent-icon" style="background:rgba(251,191,36,0.12)">📊</div>
+            <div class="ops-agent-info">
+              <div class="ops-agent-name">Inventory Agent</div>
+              <div class="ops-agent-task" id="task-inventory">Syncing stock across 3 warehouses...</div>
+            </div>
+            <span class="ops-agent-status status-active">Active</span>
+          </div>
+          <div class="ops-agent-row">
+            <div class="ops-agent-icon" style="background:rgba(192,132,252,0.12)">💳</div>
+            <div class="ops-agent-info">
+              <div class="ops-agent-name">Payment Reconciliation Agent</div>
+              <div class="ops-agent-task" id="task-payment">Reconciling Stripe payout...</div>
+            </div>
+            <span class="ops-agent-status status-active">Active</span>
+          </div>
+        </div>
+        <div class="ops-log">
+          <div class="ops-log-header">Live Actions</div>
+          <div id="opsLog"></div>
+        </div>
+        <div class="ops-stats">
+          <div class="ops-stat"><div class="ops-stat-val" id="stat-ops">14</div><div class="ops-stat-lbl">Actions Today</div></div>
+          <div class="ops-stat"><div class="ops-stat-val" id="stat-issues">0</div><div class="ops-stat-lbl">Issues Resolved</div></div>
+          <div class="ops-stat"><div class="ops-stat-val" id="stat-uptime">99.9%</div><div class="ops-stat-lbl">Uptime</div></div>
         </div>
       </div>
     </div>
@@ -310,47 +374,83 @@
     <p class="logos-label">Brands we find deals on</p>
     <div class="logos-track-wrapper">
       <div class="logos-track">
-        <span class="logo-text-item">Gymshark</span>
-        <span class="logo-text-item">Allbirds</span>
-        <span class="logo-text-item">Kylie</span>
-        <span class="logo-text-item">Brooklinen</span>
-        <span class="logo-text-item">Skims</span>
-        <span class="logo-text-item">Amazon</span>
-        <span class="logo-text-item">Vuori</span>
-        <span class="logo-text-item">Nike</span>
-        <span class="logo-text-item">Caraway</span>
-        <span class="logo-text-item">Mejuri</span>
-        <span class="logo-text-item">Ridge</span>
-        <span class="logo-text-item">True Classic</span>
-        <span class="logo-text-item">UNTUCKit</span>
-        <span class="logo-text-item">Gymshark</span>
-        <span class="logo-text-item">Allbirds</span>
-        <span class="logo-text-item">Kylie</span>
-        <span class="logo-text-item">Brooklinen</span>
-        <span class="logo-text-item">Skims</span>
-        <span class="logo-text-item">Amazon</span>
-        <span class="logo-text-item">Vuori</span>
-        <span class="logo-text-item">Nike</span>
-        <span class="logo-text-item">Caraway</span>
-        <span class="logo-text-item">Mejuri</span>
-        <span class="logo-text-item">Ridge</span>
-        <span class="logo-text-item">True Classic</span>
-        <span class="logo-text-item">UNTUCKit</span>
+        <!-- Set 1 & 2 duplicated for seamless loop -->
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/gymshark.com" alt="Gymshark" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Gymshark</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/allbirds.com" alt="Allbirds" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Allbirds</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/kyliecosmetics.com" alt="Kylie" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Kylie</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/brooklinen.com" alt="Brooklinen" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Brooklinen</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/skims.com" alt="Skims" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Skims</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/amazon.com" alt="Amazon" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Amazon</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/vuoriclothing.com" alt="Vuori" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Vuori</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/nike.com" alt="Nike" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Nike</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/carawayhome.com" alt="Caraway" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Caraway</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/mejuri.com" alt="Mejuri" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Mejuri</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/ridgewallet.com" alt="Ridge" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Ridge</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/trueclassictees.com" alt="True Classic" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>True Classic</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/untuckit.com" alt="UNTUCKit" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>UNTUCKit</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/gymshark.com" alt="Gymshark" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Gymshark</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/allbirds.com" alt="Allbirds" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Allbirds</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/kyliecosmetics.com" alt="Kylie" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Kylie</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/brooklinen.com" alt="Brooklinen" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Brooklinen</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/skims.com" alt="Skims" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Skims</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/amazon.com" alt="Amazon" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Amazon</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/vuoriclothing.com" alt="Vuori" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Vuori</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/nike.com" alt="Nike" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Nike</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/carawayhome.com" alt="Caraway" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Caraway</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/mejuri.com" alt="Mejuri" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Mejuri</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/ridgewallet.com" alt="Ridge" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>Ridge</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/trueclassictees.com" alt="True Classic" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>True Classic</span>'"></div>
+        <div class="logo-img-wrap"><img src="https://logo.clearbit.com/untuckit.com" alt="UNTUCKit" onerror="this.parentElement.outerHTML='<span class=&quot;logo-text-item&quot;>UNTUCKit</span>'"></div>
       </div>
     </div>
   </div>
 </div>
 
+<!-- LEARN MORE PAGE -->
+<div id="page-learn" class="page">
+  <div class="learn-page">
+    <p class="story-eyebrow">How It Works</p>
+    <h2 class="learn-headline">Hands free ecommerce operations,<br/>powered by AI agents</h2>
+    <p class="learn-sub">
+      Banti gives your ecommerce business a team of AI agents that manage operations for you, completely hands free. Each agent is purpose built for a specific function and works around the clock so you can focus on what actually moves the needle.
+    </p>
+
+    <div class="how-grid">
+      <div class="how-card">
+        <p class="how-number">Customer Support</p>
+        <h3>Always-On Support Agent</h3>
+        <p>Handles customer inquiries across email, chat, phone, and SMS in your brand's voice. Resolves order issues, processes returns, issues refunds, and answers policy questions automatically.</p>
+      </div>
+      <div class="how-card">
+        <p class="how-number">Inventory & Fulfillment</p>
+        <h3>Never Miss a Stock Event</h3>
+        <p>Monitors inventory levels across all your warehouses and sales channels in real time. Triggers reorders, prevents oversells, syncs Shopify with your 3PL, and reroutes delayed shipments before customers notice.</p>
+      </div>
+      <div class="how-card">
+        <p class="how-number">Revenue & Payments</p>
+        <h3>Protect Every Dollar</h3>
+        <p>Catches chargebacks before they happen, files dispute responses automatically, and reconciles every payout from Stripe, Amazon, and eBay against your orders; flagging discrepancies the moment they appear.</p>
+      </div>
+    </div>
+
+    <div class="checkout-block">
+      <h2>This is the future of ecommerce.</h2>
+      <p>AI agents that manage your operations hands free so your team can focus entirely on growing the business. See the full Banti platform.</p>
+      <a href="https://getbanti.com" target="_blank" class="checkout-btn">Explore Banti ↗</a>
+    </div>
+  </div>
+</div
+
 <!-- OUR STORY PAGE -->
 <div id="page-story" class="page">
   <div class="story-page">
     <p class="story-eyebrow">Our Story</p>
-    <h2 class="story-headline">Lorem ipsum dolor sit</h2>
+    <h2 class="story-headline">Empowering ecommerce teams<br/>to do more with less.</h2>
 
     <div class="mission-block">
       <p class="mission-label">Mission Statement</p>
       <p class="mission-text">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        We started Banti because ecommerce operators spend too much time managing the day to day and not enough time growing their business. Our goal is simple: give every ecommerce team an AI powered workforce that handles the operational workload for them, completely hands free. We believe the future of ecommerce isn't about replacing people. It's about giving them the tools to do more with less.
       </p>
     </div>
 
@@ -387,6 +487,61 @@
     document.getElementById('page-' + name).classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+
+  // ── AGENT OPS PANEL ──
+  (function() {
+    const agentTasks = {
+      'support':   ['Resolving order inquiry #8214...','Issuing refund for damaged item...','Responding to shipping delay question...','Processing return request #9102...','Answering product availability query...'],
+      'revenue':   ['Filing chargeback response...','Compiling delivery evidence for dispute...','Contacting customer before chargeback...','Submitting Stripe dispute documentation...','Monitoring high-risk orders...'],
+      'fulfill':   ['Rerouting 34 delayed shipments...','Contacting 3PL about stock discrepancy...','Updating tracking for order #7821...','Resolving bad address on order #6540...','Coordinating warehouse transfer...'],
+      'inventory': ['Syncing stock across 3 warehouses...','Triggering reorder for SKU-402...','Preventing oversell on variant SKU...','Reconciling Shopify vs NetSuite counts...','Alerting low stock on 12 SKUs...'],
+      'payment':   ['Reconciling Stripe payout $12,410...','Flagging $270 Amazon payout gap...','Matching eBay fees to transactions...','Verifying PayPal refund processing...','Cross-checking Shopify order totals...'],
+    };
+    const logEvents = [
+      { color: '#60a5fa', text: '<strong>Support Agent</strong> issued refund for order #8214' },
+      { color: '#2dd4bf', text: '<strong>Revenue Agent</strong> resolved dispute before chargeback' },
+      { color: '#fb923c', text: '<strong>Fulfillment Agent</strong> rerouted 34 orders via alt 3PL' },
+      { color: '#fbbf24', text: '<strong>Inventory Agent</strong> reorder triggered for SKU-402' },
+      { color: '#c084fc', text: '<strong>Payment Agent</strong> flagged $270 Stripe discrepancy' },
+      { color: '#60a5fa', text: '<strong>Support Agent</strong> sent return label to customer' },
+      { color: '#2dd4bf', text: '<strong>Revenue Agent</strong> submitted chargeback evidence' },
+      { color: '#fb923c', text: '<strong>Fulfillment Agent</strong> corrected bad address on #6540' },
+      { color: '#fbbf24', text: '<strong>Inventory Agent</strong> prevented oversell — 12 units synced' },
+      { color: '#c084fc', text: '<strong>Payment Agent</strong> reconciled Amazon payout $4,210' },
+    ];
+    const taskKeys = ['support','revenue','fulfill','inventory','payment'];
+    let opsCount = 14, issueCount = 0, logIdx = 0;
+
+    function rotateTasks() {
+      const key = taskKeys[Math.floor(Math.random() * taskKeys.length)];
+      const el = document.getElementById('task-' + key);
+      if (!el) return;
+      const tasks = agentTasks[key];
+      el.style.opacity = '0';
+      setTimeout(() => { el.textContent = tasks[Math.floor(Math.random() * tasks.length)]; el.style.opacity = '1'; }, 200);
+    }
+
+    function addLogEntry() {
+      const log = document.getElementById('opsLog');
+      if (!log) return;
+      const e = logEvents[logIdx % logEvents.length]; logIdx++;
+      const item = document.createElement('div');
+      item.className = 'ops-log-item';
+      item.innerHTML = '<div class="ops-log-dot" style="background:' + e.color + '"></div><div class="ops-log-text">' + e.text + '</div>';
+      log.insertBefore(item, log.firstChild);
+      while (log.children.length > 3) log.removeChild(log.lastChild);
+      opsCount += 1;
+      issueCount++;
+      const ov = document.getElementById('stat-ops');
+      const iv = document.getElementById('stat-issues');
+      if (ov) ov.textContent = opsCount;
+      if (iv) iv.textContent = issueCount;
+    }
+
+    addLogEntry(); addLogEntry();
+    setInterval(rotateTasks, 3500);
+    setInterval(addLogEntry, 5000);
+  })();
 
   const SUPABASE_URL = 'https://dviziwvuedpanmjvwhof.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR2aXppd3Z1ZWRwYW5tanZ3aG9mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMwMjkzOTAsImV4cCI6MjA4ODYwNTM5MH0.7u6HWwvditof9najbKnTWbaZxshYInI2uD9WiMogHV4';
@@ -435,7 +590,7 @@
       showToast('Network error. Please try again.', true);
     } finally {
       btn.classList.remove('loading');
-      btn.textContent = 'Get early access';
+      btn.textContent = 'Notify me at launch';
     }
   }
 
